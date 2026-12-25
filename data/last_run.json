@@ -1,10 +1,10 @@
 {
-  "last_run_at": "2026-12-25T20:14:49.419324+00:00",
+  "last_run_at": "2026-12-25T20:20:35.789399+00:00",
   "candidates_found": 866,
-  "active_count": 780,
-  "unstable_count": 54,
-  "dead_count": 32,
-  "published_count": 3,
+  "active_count": 755,
+  "unstable_count": 57,
+  "dead_count": 54,
+  "published_count": 10,
   "published_proxies": [
     {
       "server": "104.21.21.77",
@@ -12,7 +12,7 @@
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 13.6,
+      "latency_ms": 12.1,
       "source": "mtproto-auto-proxies (all)"
     },
     {
@@ -21,7 +21,16 @@
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 32.2,
+      "latency_ms": 32.6,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "web.jinxandjack.co.uk",
+      "port": 8443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 34.4,
       "source": "mtproto-auto-proxies (all)"
     },
     {
@@ -30,7 +39,61 @@
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 37.0,
+      "latency_ms": 39.4,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "ee11.novcae.co.uk",
+      "port": 8443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 43.9,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "web.jinxandjack.co.uk",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 48.8,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "www.old-but-new.co.uk",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 55.8,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "lk.proxytg.live",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 61.7,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "okey.miresadandrooz.info",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 71.2,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "45.32.162.115",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 84.1,
       "source": "mtproto-auto-proxies (all)"
     }
   ]
