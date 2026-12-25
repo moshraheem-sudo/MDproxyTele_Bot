@@ -1,0 +1,81 @@
+name: MD Proxy Telegram Publisher
+
+on:
+  schedule:
+    # يعمل تلقائياً كل 10 دقائق عبر GitHub Actions
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without posting to Telegram"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      max_posts:
+        description: "Max active proxies to publish in this run"
+        required: false
+        default: "10"
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mdproxy-telegram-sync
+  cancel-in-progress: false
+
+jobs:
+  publish-proxies:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch, Smart-Check, and Publish Active Proxies
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PROXY_SOURCE_URL: ${{ secrets.PROXY_SOURCE_URL }}
+          MAX_POSTS_PER_RUN: ${{ github.event.inputs.max_posts || '10' }}
+          DELAY_BETWEEN_POSTS: "1.5"
+          CHECK_TIMEOUT: "2.0"
+          CHECK_ATTEMPTS: "3"
+          CHECK_CONCURRENCY: "150"
+          ALLOW_UNSTABLE: "false"
+          ALLOW_REPEATS: "true"
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python -m bot.publisher --dry-run
+          else
+            python -m bot.publisher
+          fi
+
+      - name: Commit and Push Run State
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/last_run.json
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "chore: update last proxy publish run [skip ci]"
+            git pull --rebase -X theirs origin main || true
+            git push origin HEAD:main
+          fi

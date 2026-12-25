@@ -1,0 +1,39 @@
+{
+  "channel_title": "MD Proxy",
+  "channel_username": "@MDproxyTele",
+  "channel_url": "https://t.me/MDproxyTele",
+  "footer_title": "قناة نبض العراق والعالم الإخباري 📢",
+  "footer_username": "@WorldNewsIRQ",
+  "button_text": "Connect",
+  "user_agent": "Mozilla/5.0 (compatible; MDProxyBot/1.0; +https://github.com/moshraheem-sudo/MDproxyTele_Bot)",
+  "request_timeout": 20,
+  "delay_between_posts": 1.5,
+  "max_posts_per_run": 10,
+  "check_timeout": 2.0,
+  "check_attempts": 3,
+  "check_concurrency": 150,
+  "allow_unstable": false,
+  "allow_repeats": true,
+  "sources": [
+    {
+      "name": "mtproto-auto-proxies (best)",
+      "url": "https://raw.githubusercontent.com/moshraheem-sudo/mtproto-auto-proxies/main/best.txt",
+      "priority": 1
+    },
+    {
+      "name": "mtproto-auto-proxies (verified)",
+      "url": "https://raw.githubusercontent.com/moshraheem-sudo/mtproto-auto-proxies/main/verified.txt",
+      "priority": 2
+    },
+    {
+      "name": "mtproto-auto-proxies (stable)",
+      "url": "https://raw.githubusercontent.com/moshraheem-sudo/mtproto-auto-proxies/main/stable.txt",
+      "priority": 3
+    },
+    {
+      "name": "mtproto-auto-proxies (all)",
+      "url": "https://raw.githubusercontent.com/moshraheem-sudo/mtproto-auto-proxies/main/proxies.txt",
+      "priority": 4
+    }
+  ]
+}
