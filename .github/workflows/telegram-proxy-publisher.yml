@@ -2,8 +2,8 @@ name: MD Proxy Telegram Publisher
 
 on:
   schedule:
-    # يعمل تلقائياً كل 10 دقائق عبر GitHub Actions
-    - cron: "*/10 * * * *"
+    # يعمل تلقائياً كل 20 دقيقة عبر GitHub Actions
+    - cron: "*/20 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -17,7 +17,7 @@ on:
       max_posts:
         description: "Max active proxies to publish in this run"
         required: false
-        default: "10"
+        default: "15"
         type: string
 
 permissions:
@@ -48,16 +48,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Fetch, Smart-Check, and Publish Active Proxies
+      - name: Fetch, Verify (Real MTProto Check Status), and Publish Active Proxies
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PROXY_SOURCE_URL: ${{ secrets.PROXY_SOURCE_URL }}
-          MAX_POSTS_PER_RUN: ${{ github.event.inputs.max_posts || '10' }}
+          MAX_POSTS_PER_RUN: ${{ github.event.inputs.max_posts || '15' }}
           DELAY_BETWEEN_POSTS: "1.5"
-          CHECK_TIMEOUT: "2.0"
-          CHECK_ATTEMPTS: "3"
-          CHECK_CONCURRENCY: "150"
+          CHECK_TIMEOUT: "3.0"
+          CHECK_ATTEMPTS: "2"
+          CHECK_CONCURRENCY: "120"
           ALLOW_UNSTABLE: "false"
           ALLOW_REPEATS: "true"
         run: |
@@ -67,15 +67,15 @@ jobs:
             python -m bot.publisher
           fi
 
-      - name: Commit and Push Run State
+      - name: Commit and Push Verified Active List & Run State
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/last_run.json
+          git add data/last_run.json data/active_proxies.txt
           if git diff --cached --quiet; then
             echo "No state changes to commit."
           else
-            git commit -m "chore: update last proxy publish run [skip ci]"
+            git commit -m "chore: update verified active proxies and run state [skip ci]"
             git pull --rebase -X theirs origin main || true
             git push origin HEAD:main
           fi

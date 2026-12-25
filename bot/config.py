@@ -29,10 +29,10 @@ class AppConfig:
     user_agent: str = "Mozilla/5.0 (compatible; MDProxyBot/1.0)"
     request_timeout: int = 20
     delay_between_posts: float = 1.5
-    max_posts_per_run: int = 10
-    check_timeout: float = 2.0
-    check_attempts: int = 3
-    check_concurrency: int = 150
+    max_posts_per_run: int = 15
+    check_timeout: float = 3.0
+    check_attempts: int = 2
+    check_concurrency: int = 120
     allow_unstable: bool = False
     allow_repeats: bool = True
     sources: List[ProxySource] = field(default_factory=list)
@@ -133,9 +133,9 @@ def load_app_config(
             float(raw.get("delay_between_posts", 1.5)),
         ),
         max_posts_per_run=max_posts,
-        check_timeout=_parse_float(os.environ.get("CHECK_TIMEOUT"), float(raw.get("check_timeout", 2.0)), minimum=0.5),
-        check_attempts=_parse_int(os.environ.get("CHECK_ATTEMPTS"), int(raw.get("check_attempts", 3))),
-        check_concurrency=_parse_int(os.environ.get("CHECK_CONCURRENCY"), int(raw.get("check_concurrency", 150))),
+        check_timeout=_parse_float(os.environ.get("CHECK_TIMEOUT"), float(raw.get("check_timeout", 3.0)), minimum=0.5),
+        check_attempts=_parse_int(os.environ.get("CHECK_ATTEMPTS"), int(raw.get("check_attempts", 2))),
+        check_concurrency=_parse_int(os.environ.get("CHECK_CONCURRENCY"), int(raw.get("check_concurrency", 120))),
         allow_unstable=_parse_bool(os.environ.get("ALLOW_UNSTABLE"), bool(raw.get("allow_unstable", False))),
         allow_repeats=_parse_bool(os.environ.get("ALLOW_REPEATS"), bool(raw.get("allow_repeats", True))),
         sources=sources,

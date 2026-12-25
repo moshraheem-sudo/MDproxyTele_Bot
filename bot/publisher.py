@@ -91,6 +91,7 @@ def run_cycle(
             unstable_count=0,
             dead_count=0,
             published_items=[],
+            active_items=[],
         )
         return 0
 
@@ -108,13 +109,14 @@ def run_cycle(
         selected.extend(unstable)
 
     if not selected:
-        logger.warning("No active proxies passed the smart MTProto check this cycle.")
+        logger.warning("No active proxies passed the real MTProto verification this cycle.")
         storage.save_run(
             candidates_found=len(candidates),
             active_count=len(active),
             unstable_count=len(unstable),
             dead_count=len(dead),
             published_items=[],
+            active_items=[],
         )
         return 0
 
@@ -164,6 +166,7 @@ def run_cycle(
         unstable_count=len(unstable),
         dead_count=len(dead),
         published_items=published_items,
+        active_items=active,
     )
     logger.info("Cycle complete. Published %d proxies.", len(published_items))
     return 0

@@ -8,10 +8,10 @@
   "user_agent": "Mozilla/5.0 (compatible; MDProxyBot/1.0; +https://github.com/moshraheem-sudo/MDproxyTele_Bot)",
   "request_timeout": 20,
   "delay_between_posts": 1.5,
-  "max_posts_per_run": 10,
-  "check_timeout": 2.0,
-  "check_attempts": 3,
-  "check_concurrency": 150,
+  "max_posts_per_run": 15,
+  "check_timeout": 3.0,
+  "check_attempts": 2,
+  "check_concurrency": 120,
   "allow_unstable": false,
   "allow_repeats": true,
   "sources": [
@@ -31,9 +31,69 @@
       "priority": 3
     },
     {
+      "name": "iwizard7 (working)",
+      "url": "https://iwizard7.github.io/MTProxy_list/working.txt",
+      "priority": 4
+    },
+    {
+      "name": "iwizard7 (stable)",
+      "url": "https://iwizard7.github.io/MTProxy_list/stable.txt",
+      "priority": 5
+    },
+    {
+      "name": "iwizard7 (best)",
+      "url": "https://iwizard7.github.io/MTProxy_list/best.txt",
+      "priority": 6
+    },
+    {
       "name": "mtproto-auto-proxies (all)",
       "url": "https://raw.githubusercontent.com/moshraheem-sudo/mtproto-auto-proxies/main/proxies.txt",
-      "priority": 4
+      "priority": 7
+    },
+    {
+      "name": "SoliSpirit (verified)",
+      "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt",
+      "priority": 8
+    },
+    {
+      "name": "SoliSpirit (all)",
+      "url": "https://raw.githubusercontent.com/SoliSpirit/mtproto/master/all_proxies.txt",
+      "priority": 9
+    },
+    {
+      "name": "dubblebyte (all)",
+      "url": "https://raw.githubusercontent.com/dubblebyte/free-mtproto-proxies/main/all_proxies.txt",
+      "priority": 10
+    },
+    {
+      "name": "zakky8 (all)",
+      "url": "https://zakky8.github.io/mtproto-proxy-pro/all_proxies.txt",
+      "priority": 11
+    },
+    {
+      "name": "shablin (valid)",
+      "url": "https://raw.githubusercontent.com/shablin/mtproto-proxy/main/data/valid_proxy.txt",
+      "priority": 12
+    },
+    {
+      "name": "ALIILAPRO",
+      "url": "https://raw.githubusercontent.com/ALIILAPRO/MTProtoProxy/main/mtproto.txt",
+      "priority": 13
+    },
+    {
+      "name": "kort0881 (verified)",
+      "url": "https://raw.githubusercontent.com/kort0881/telegram-proxy-collector/main/verified/proxy_links_tme_clean.txt",
+      "priority": 14
+    },
+    {
+      "name": "Surfboardv2ray",
+      "url": "https://raw.githubusercontent.com/Surfboardv2ray/TGProto/main/proxies.txt",
+      "priority": 15
+    },
+    {
+      "name": "tgmtproxy",
+      "url": "https://tgmtproxy.github.io/mtproxy/proxies.txt",
+      "priority": 16
     }
   ]
 }
