@@ -120,6 +120,21 @@ def run_cycle(
         )
         return 0
 
+    if not config.allow_repeats:
+        last_published = storage.load_last_published_keys()
+        fresh = [p for p in selected if (p.server.lower(), p.port) not in last_published]
+        if fresh:
+            logger.info(
+                "Skipping %d proxies published in the previous run (%d fresh remaining).",
+                len(selected) - len(fresh),
+                len(fresh),
+            )
+            selected = fresh
+            if len(selected) < config.max_posts_per_run:
+                # Top up from remaining active proxies only if needed to reach max_posts_per_run
+                fallback = [p for p in active if (p.server.lower(), p.port) in last_published]
+                selected.extend(fallback[: config.max_posts_per_run - len(selected)])
+
     to_publish = selected[: config.max_posts_per_run]
     logger.info(
         "Publishing %d %s proxies (allow_repeats=%s)...",

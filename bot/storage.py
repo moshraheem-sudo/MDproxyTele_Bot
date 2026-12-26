@@ -18,6 +18,25 @@ class RunStateStorage:
         self.path = path
         self.active_list_path = active_list_path or path.parent / "active_proxies.txt"
 
+    def load_last_published_keys(self) -> set[tuple[str, int]]:
+        """Return (server, port) pairs published in the previous run."""
+        if not self.path.exists():
+            return set()
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return set()
+        keys: set[tuple[str, int]] = set()
+        for entry in data.get("published_proxies", []):
+            server = str(entry.get("server", "")).strip().lower()
+            try:
+                port = int(entry.get("port", 0))
+            except (TypeError, ValueError):
+                continue
+            if server and port > 0:
+                keys.add((server, port))
+        return keys
+
     def save_run(
         self,
         *,

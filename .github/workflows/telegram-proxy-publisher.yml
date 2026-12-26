@@ -56,10 +56,10 @@ jobs:
           MAX_POSTS_PER_RUN: ${{ github.event.inputs.max_posts || '15' }}
           DELAY_BETWEEN_POSTS: "1.5"
           CHECK_TIMEOUT: "3.0"
-          CHECK_ATTEMPTS: "2"
+          CHECK_ATTEMPTS: "3"
           CHECK_CONCURRENCY: "120"
           ALLOW_UNSTABLE: "false"
-          ALLOW_REPEATS: "true"
+          ALLOW_REPEATS: "false"
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python -m bot.publisher --dry-run
