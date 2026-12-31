@@ -1,145 +1,145 @@
 {
-  "last_run_at": "2026-12-31T10:46:55.220060+00:00",
-  "candidates_found": 2456,
-  "active_count": 1407,
-  "unstable_count": 33,
-  "dead_count": 1016,
+  "last_run_at": "2026-12-31T11:02:04.389371+00:00",
+  "candidates_found": 2452,
+  "active_count": 1421,
+  "unstable_count": 19,
+  "dead_count": 1012,
   "published_count": 15,
   "published_proxies": [
     {
-      "server": "104.250.239.16",
-      "port": 12347,
+      "server": "envoy1-tel.tunnelwizard.net",
+      "port": 443,
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 55.3,
-      "source": "Surfboardv2ray"
+      "latency_ms": 52.9,
+      "source": "zakky8 (all)"
     },
     {
-      "server": "217.28.130.54",
-      "port": 8443,
+      "server": "198.44.56.46",
+      "port": 443,
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 134.4,
+      "latency_ms": 84.3,
       "source": "mtproto-auto-proxies (all)"
     },
     {
-      "server": "66.187.6.244",
+      "server": "66.63.162.192",
+      "port": 9443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 84.9,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "72.14.155.147",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 223.1,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "136.244.99.54",
       "port": 8443,
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 145.9,
+      "latency_ms": 228.6,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "3.8.177.123",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 229.2,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "85.133.196.35",
+      "port": 8443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 234.7,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "51.158.202.65",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 235.4,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "62.60.223.65",
+      "port": 8080,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 235.9,
       "source": "mtproto-auto-proxies (verified)"
     },
     {
-      "server": "23.238.92.12",
-      "port": 443,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 160.2,
-      "source": "mtproto-auto-proxies (all)"
-    },
-    {
-      "server": "182.255.94.95",
-      "port": 443,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 171.0,
-      "source": "mtproto-auto-proxies (all)"
-    },
-    {
-      "server": "23.128.248.150",
-      "port": 3128,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 226.9,
-      "source": "mtproto-auto-proxies (best)"
-    },
-    {
-      "server": "153.121.37.187",
-      "port": 443,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 231.4,
-      "source": "mtproto-auto-proxies (all)"
-    },
-    {
-      "server": "92.5.36.250",
-      "port": 443,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 263.4,
-      "source": "mtproto-auto-proxies (all)"
-    },
-    {
-      "server": "85.133.196.75",
+      "server": "85.133.196.40",
       "port": 8443,
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 264.1,
+      "latency_ms": 236.3,
       "source": "mtproto-auto-proxies (all)"
     },
     {
-      "server": "62.60.223.55",
-      "port": 8080,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 264.2,
-      "source": "mtproto-auto-proxies (all)"
-    },
-    {
-      "server": "62.60.223.15",
-      "port": 8080,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 264.4,
-      "source": "mtproto-auto-proxies (all)"
-    },
-    {
-      "server": "85.133.196.185",
+      "server": "85.133.196.50",
       "port": 8443,
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 266.0,
+      "latency_ms": 236.4,
       "source": "mtproto-auto-proxies (all)"
     },
     {
-      "server": "194.59.221.90",
-      "port": 8444,
-      "status": "active",
-      "successes": 3,
-      "attempts": 3,
-      "latency_ms": 266.4,
-      "source": "mtproto-auto-proxies (all)"
-    },
-    {
-      "server": "62.60.223.80",
+      "server": "62.60.223.190",
       "port": 8443,
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 266.6,
-      "source": "mtproto-auto-proxies (stable)"
+      "latency_ms": 236.5,
+      "source": "mtproto-auto-proxies (all)"
     },
     {
-      "server": "62.60.223.45",
+      "server": "87.229.100.20",
+      "port": 443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 236.5,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "62.60.223.35",
       "port": 8080,
       "status": "active",
       "successes": 3,
       "attempts": 3,
-      "latency_ms": 267.6,
-      "source": "mtproto-auto-proxies (stable)"
+      "latency_ms": 237.1,
+      "source": "mtproto-auto-proxies (all)"
+    },
+    {
+      "server": "85.133.196.65",
+      "port": 8443,
+      "status": "active",
+      "successes": 3,
+      "attempts": 3,
+      "latency_ms": 237.3,
+      "source": "mtproto-auto-proxies (verified)"
     }
   ]
 }
